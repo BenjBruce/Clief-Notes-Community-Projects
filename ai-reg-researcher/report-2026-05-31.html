@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="freshness" content="2026-05-31">
+  <title>AI Regulation Report — Large Financial Services Group — 2026-05-31</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: #F9FAFB; color: #111827; }
+    .tab-btn { padding: 10px 20px; font-size: 0.875rem; font-weight: 500; color: #6B7280; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { color: #1D4ED8; border-bottom-color: #1D4ED8; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tier-1 { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+    .tier-2 { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+    .tier-3 { background: #DBEAFE; border-color: #2563EB; color: #1E40AF; }
+    .tier-4 { background: #EDE9FE; border-color: #7C3AED; color: #5B21B6; }
+    .badge-settled { background: #D1FAE5; color: #065F46; }
+    .badge-contested { background: #FEF3C7; color: #92400E; }
+    .badge-pending { background: #DBEAFE; color: #1E40AF; }
+    .badge-softlaw { background: #F3F4F6; color: #374151; }
+    .badge-review { background: #FEE2E2; color: #991B1B; }
+    .obl-card { border: 1px solid #E5E7EB; border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
+    .obl-header { padding: 12px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background: #fff; }
+    .obl-header:hover { background: #F9FAFB; }
+    .obl-body { padding: 16px; background: #F9FAFB; border-top: 1px solid #E5E7EB; display: none; }
+    .obl-body.open { display: block; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 0.7rem; font-weight: 600; margin: 2px; }
+    .gap-item { padding: 10px 14px; background: #FFF7ED; border-left: 3px solid #F59E0B; border-radius: 0 6px 6px 0; margin-bottom: 6px; font-size: 0.85rem; }
+    .action-card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: #fff; }
+    .effort-low { background: #D1FAE5; color: #065F46; }
+    .effort-medium { background: #FEF3C7; color: #92400E; }
+    .effort-high { background: #FEE2E2; color: #991B1B; }
+    .effort-very-high { background: #EDE9FE; color: #5B21B6; }
+    .source-row:nth-child(even) { background: #F9FAFB; }
+    .unknown-card { border-left: 4px solid #7C3AED; background: #F5F3FF; padding: 14px; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+    .section-title { font-size: 1.1rem; font-weight: 700; color: #111827; margin-bottom: 12px; margin-top: 24px; }
+    .jur-section { margin-bottom: 32px; }
+    .cc-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .conflict-box { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 6px; padding: 12px; margin-top: 10px; font-size: 0.85rem; }
+    .top5-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+    #map-panel { min-height: 420px; }
+    .side-info { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; }
+    .freshness-box { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 8px; padding: 14px; font-size: 0.85rem; color: #92400E; margin-bottom: 20px; }
+    .disclaimer-bar { background: #1E3A5F; color: #93C5FD; font-size: 0.75rem; padding: 8px 24px; }
+    @media (max-width: 768px) { .tab-btn { padding: 8px 12px; font-size: 0.8rem; } }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div style="background:#0F172A; color:#F8FAFC; padding: 20px 24px 16px;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div style="font-size:0.75rem; color:#60A5FA; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">AI Regulation Researcher — Live Research Output</div>
+    <h1 style="font-size:1.4rem; font-weight:700; margin-bottom:4px;">Large Financial Services Group — AI Obligations &amp; Gap Assessment</h1>
+    <div style="font-size:0.8rem; color:#94A3B8;">Generated: 31 May 2026 &nbsp;|&nbsp; 7 jurisdictions assessed &nbsp;|&nbsp; Research-based, not legal advice</div>
+  </div>
+</div>
+<div class="disclaimer-bar">
+  <div style="max-width:1200px; margin:0 auto;">⚠ This report is research output, not legal advice. Regulatory positions, even those marked [SETTLED], should be confirmed with qualified legal counsel in each relevant jurisdiction before use in live compliance programmes.</div>
+</div>
+
+<!-- Tab Nav -->
+<div style="background:#fff; border-bottom:1px solid #E5E7EB; overflow-x:auto;">
+  <div style="max-width:1200px; margin:0 auto; display:flex;">
+    <button class="tab-btn active" onclick="showTab('overview',this)">Overview</button>
+    <button class="tab-btn" onclick="showTab('map',this)">Map</button>
+    <button class="tab-btn" onclick="showTab('obligations',this)">Obligations</button>
+    <button class="tab-btn" onclick="showTab('crosscutting',this)">Cross-Cutting</button>
+    <button class="tab-btn" onclick="showTab('actionplan',this)">Action Plan</button>
+    <button class="tab-btn" onclick="showTab('sources',this)">Sources &amp; Confidence</button>
+  </div>
+</div>
+
+<!-- Main -->
+<div style="max-width:1200px; margin:0 auto; padding:24px 16px;">
+
+<!-- ══════════════ TAB 1 — OVERVIEW ══════════════ -->
+<div id="tab-overview" class="tab-panel active">
+
+  <div class="freshness-box">
+    <strong>Freshness warning:</strong> AI regulation is moving exceptionally fast. Positions marked [PENDING] for Canada (new federal privacy legislation), Indonesia (AI Presidential Regulation), Thailand (AI Act), and Fiji (AI framework 2027) should be rechecked before use. The EU AI Act high-risk obligations apply from 2 August 2026 — <strong>62 days from this report's date</strong>. UK ICO ADM code of practice was in consultation phase as of research date; confirm final publication status.
+  </div>
+
+  <!-- Org Profile -->
+  <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:16px; margin-bottom:20px;">
+    <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:#6B7280; margin-bottom:8px;">Organisation Profile</div>
+    <p style="font-size:0.9rem; line-height:1.6;">A large financial services firm (1,000–10,000 employees) operating as both a provider and deployer of AI systems. Incorporated in the UK, Indonesia, Thailand, Fiji, and Canada; serving EU and Canadian users. AI activities include biometric data processing (facial recognition, voice), content generation at scale via third-party GPAI APIs (including GPT-4, Claude, Gemini), and operational support. Human oversight is human-in-the-loop. The organisation is in production, retrofitting compliance. Deliverables: gap assessment and audit/regulatory submission support.</p>
+  </div>
+
+  <!-- Top 5 Obligations -->
+  <div class="section-title" style="margin-top:0;">⚡ Top 5 Obligations by Urgency</div>
+
+  <div class="top5-card">
+    <span class="pill tier-1" style="border:1px solid #DC2626; min-width:32px; text-align:center;">1</span>
+    <div style="flex:1">
+      <span style="font-weight:600;">EU/UK — Biometric prohibited practices audit</span>
+      <span style="font-size:0.8rem; color:#6B7280;"> — Real-time remote biometric ID in public spaces prohibited; biometric categorisation to infer protected characteristics prohibited</span>
+    </div>
+    <span class="pill badge-settled">SETTLED</span>
+    <span style="font-size:0.8rem; color:#DC2626; font-weight:600;">IN FORCE</span>
+  </div>
+
+  <div class="top5-card">
+    <span class="pill tier-1" style="border:1px solid #DC2626; min-width:32px; text-align:center;">2</span>
+    <div style="flex:1">
+      <span style="font-weight:600;">EU — GPAI transparency obligations (Article 50)</span>
+      <span style="font-size:0.8rem; color:#6B7280;"> — AI-generated content must be labelled; users must be notified of AI interaction</span>
+    </div>
+    <span class="pill badge-settled">SETTLED</span>
+    <span style="font-size:0.8rem; color:#DC2626; font-weight:600;">IN FORCE Aug 2025</span>
+  </div>
+
+  <div class="top5-card">
+    <span class="pill tier-1" style="border:1px solid #DC2626; min-width:32px; text-align:center;">3</span>
+    <div style="flex:1">
+      <span style="font-weight:600;">Canada — Quebec Law 25 ADM disclosure &amp; PIA obligations</span>
+      <span style="font-size:0.8rem; color:#6B7280;"> — Privacy Impact Assessments; right to know of automated decisions; right to human review</span>
+    </div>
+    <span class="pill badge-settled">SETTLED</span>
+    <span style="font-size:0.8rem; color:#DC2626; font-weight:600;">IN FORCE</span>
+  </div>
+
+  <div class="top5-card">
+    <span class="pill tier-1" style="border:1px solid #DC2626; min-width:32px; text-align:center;">4</span>
+    <div style="flex:1">
+      <span style="font-weight:600;">UK — FCA Consumer Duty AI outcomes &amp; PRA SS1/23 model risk</span>
+      <span style="font-size:0.8rem; color:#6B7280;"> — AI in regulated activities must demonstrate fair outcomes; model governance and validation required</span>
+    </div>
+    <span class="pill badge-settled">SETTLED</span>
+    <span style="font-size:0.8rem; color:#DC2626; font-weight:600;">IN FORCE</span>
+  </div>
+
+  <div class="top5-card">
+    <span class="pill tier-1" style="border:1px solid #DC2626; min-width:32px; text-align:center;">5</span>
+    <div style="flex:1">
+      <span style="font-weight:600;">EU AI Act — High-risk deployer obligations (Annex III)</span>
+      <span style="font-size:0.8rem; color:#6B7280;"> — FRIA, conformity verification, human oversight, logging, individual transparency, incident reporting</span>
+    </div>
+    <span class="pill badge-settled">SETTLED</span>
+    <span style="font-size:0.8rem; color:#7C3AED; font-weight:600;">APPLIES 2 Aug 2026</span>
+  </div>
+
+  <!-- Jurisdiction Matrix -->
+  <div class="section-title">Jurisdiction Matrix</div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; font-size:0.85rem; background:#fff; border-radius:8px; overflow:hidden; border:1px solid #E5E7EB;">
+      <thead>
+        <tr style="background:#F3F4F6; border-bottom:1px solid #E5E7EB;">
+          <th style="padding:10px 12px; text-align:left; font-weight:600;">Jurisdiction</th>
+          <th style="padding:10px 12px; text-align:left; font-weight:600;">Tier</th>
+          <th style="padding:10px 12px; text-align:left; font-weight:600;">Trigger</th>
+          <th style="padding:10px 12px; text-align:left; font-weight:600;">Key Date</th>
+          <th style="padding:10px 12px; text-align:left; font-weight:600;">Confidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #E5E7EB;">
+          <td style="padding:10px 12px; font-weight:600;">EU AI Act + GDPR</td>
+          <td><span class="pill tier-1" style="border:1px solid #DC2626;">1 — Directly Applicable</span></td>
+          <td style="padding:10px 12px; color:#374151;">EU users; AI output consumed in EU; biometric and GPAI use cases; financial services deployer</td>
+          <td style="padding:10px 12px; font-size:0.8rem; color:#DC2626; font-weight:600;">2 Aug 2026 (high-risk)</td>
+          <td style="padding:10px 12px;"><span class="pill badge-settled">SETTLED</span> / <span class="pill badge-contested">CONTESTED</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #E5E7EB; background:#FAFAFA;">
+          <td style="padding:10px 12px; font-weight:600;">United Kingdom</td>
+          <td><span class="pill tier-1" style="border:1px solid #DC2626;">1 — Directly Applicable</span></td>
+          <td style="padding:10px 12px; color:#374151;">UK incorporation; FCA/PRA-authorised (assumed); UK GDPR; ICO AI &amp; biometrics strategy</td>
+          <td style="padding:10px 12px; font-size:0.8rem; color:#DC2626; font-weight:600;">Ongoing; ICO ADM code 2025</td>
+          <td style="padding:10px 12px;"><span class="pill badge-settled">SETTLED</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #E5E7EB;">
+          <td style="padding:10px 12px; font-weight:600;">Canada</td>
+          <td><span class="pill tier-1" style="border:1px solid #DC2626;">1 — Directly Applicable</span></td>
+          <td style="padding:10px 12px; color:#374151;">Canadian incorporation; Canadian users; PIPEDA; Quebec Law 25 AI provisions</td>
+          <td style="padding:10px 12px; font-size:0.8rem; color:#DC2626; font-weight:600;">In force (Law 25 since Sept 2024)</td>
+          <td style="padding:10px 12px;"><span class="pill badge-settled">SETTLED</span> (AIDA <span class="pill badge-pending">PENDING</span>)</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E5E7EB; background:#FAFAFA;">
+          <td style="padding:10px 12px; font-weight:600;">Indonesia</td>
+          <td><span class="pill tier-1" style="border:1px solid #DC2626;">1 — Directly Applicable</span></td>
+          <td style="padding:10px 12px; color:#374151;">Indonesian incorporation; UU PDP in force Oct 2024; biometric data as sensitive personal data</td>
+          <td style="padding:10px 12px; font-size:0.8rem; color:#DC2626; font-weight:600;">In force 17 Oct 2024</td>
+          <td style="padding:10px 12px;"><span class="pill badge-settled">SETTLED</span> (AI Perpres <span class="pill badge-pending">PENDING</span>)</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E5E7EB;">
+          <td style="padding:10px 12px; font-weight:600;">Thailand</td>
+          <td><span class="pill tier-1" style="border:1px solid #DC2626;">1 — Directly Applicable</span></td>
+          <td style="padding:10px 12px; color:#374151;">Thai incorporation; PDPA biometric enforcement active; PDPC Eagle Eye monitoring high-risk AI</td>
+          <td style="padding:10px 12px; font-size:0.8rem; color:#DC2626; font-weight:600;">In force; enforcement escalating 2025–26</td>
+          <td style="padding:10px 12px;"><span class="pill badge-settled">SETTLED</span> (AI Act <span class="pill badge-pending">PENDING</span>)</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E5E7EB; background:#FAFAFA;">
+          <td style="padding:10px 12px; font-weight:600;">Fiji</td>
+          <td><span class="pill tier-3" style="border:1px solid #2563EB;">3 — Soft-Law Alignment</span></td>
+          <td style="padding:10px 12px; color:#374151;">Fijian incorporation; Privacy Act 2021 applies; no AI-specific law; AI framework planned 2027</td>
+          <td style="padding:10px 12px; font-size:0.8rem; color:#7C3AED; font-weight:600;">AI framework 2027</td>
+          <td style="padding:10px 12px;"><span class="pill badge-softlaw">SOFT-LAW</span></td>
+        </tr>
+        <tr style="background:#FAFAFA;">
+          <td style="padding:10px 12px; font-weight:600;">CoE CETS 225 (International)</td>
+          <td><span class="pill tier-2" style="border:1px solid #D97706;">2 — Indirectly Applicable</span></td>
+          <td style="padding:10px 12px; color:#374151;">UK signatory; governments must impose downstream obligations on private actors through national implementation</td>
+          <td style="padding:10px 12px; font-size:0.8rem; color:#D97706; font-weight:600;">Ratification pending; monitor</td>
+          <td style="padding:10px 12px;"><span class="pill badge-pending">PENDING</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Gap Summary -->
+  <div class="section-title">Gap Summary (High-Level)</div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-bottom:20px;">
+    <div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:14px;">
+      <div style="font-weight:700; font-size:1.4rem; color:#991B1B;">14</div>
+      <div style="font-size:0.8rem; color:#7F1D1D;">Critical gaps identified</div>
+      <div style="font-size:0.75rem; color:#9CA3AF; margin-top:4px;">Obligations in force with no confirmed control</div>
+    </div>
+    <div style="background:#FFF7ED; border:1px solid #FED7AA; border-radius:8px; padding:14px;">
+      <div style="font-weight:700; font-size:1.4rem; color:#92400E;">6</div>
+      <div style="font-size:0.8rem; color:#78350F;">Pending obligations to prepare for</div>
+      <div style="font-size:0.75rem; color:#9CA3AF; margin-top:4px;">In force within 12 months</div>
+    </div>
+    <div style="background:#EDE9FE; border:1px solid #C4B5FD; border-radius:8px; padding:14px;">
+      <div style="font-weight:700; font-size:1.4rem; color:#5B21B6;">4</div>
+      <div style="font-size:0.8rem; color:#4C1D95;">Contested / unverified positions</div>
+      <div style="font-size:0.75rem; color:#9CA3AF; margin-top:4px;">Require legal counsel confirmation</div>
+    </div>
+    <div style="background:#DBEAFE; border:1px solid #BFDBFE; border-radius:8px; padding:14px;">
+      <div style="font-weight:700; font-size:1.4rem; color:#1E40AF;">5</div>
+      <div style="font-size:0.8rem; color:#1E3A8A;">Jurisdictions to monitor</div>
+      <div style="font-size:0.75rem; color:#9CA3AF; margin-top:4px;">Legislation in progress</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB 2 — MAP ══════════════ -->
+<div id="tab-map" class="tab-panel">
+  <p style="font-size:0.85rem; color:#6B7280; margin-bottom:12px;">Jurisdictions coloured by regulatory tier. Click a country for detail.</p>
+  <div style="display:grid; grid-template-columns:1fr 300px; gap:16px; align-items:start;" id="map-panel">
+    <div id="map-container" style="min-height:420px; border:1px solid #E5E7EB; border-radius:8px; background:#fff;"></div>
+    <div id="map-sidebar" class="side-info">
+      <div style="font-size:0.8rem; color:#6B7280;">Click a highlighted country on the map to see jurisdiction detail.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px;">
+    <div style="background:#FEE2E2; border:1px solid #DC2626; border-radius:8px; padding:12px;">
+      <div style="font-weight:700; color:#991B1B; margin-bottom:4px;">Tier 1 — Directly Applicable</div>
+      <div style="font-size:0.8rem; color:#374151;">EU AI Act + GDPR &nbsp;|&nbsp; United Kingdom &nbsp;|&nbsp; Canada &nbsp;|&nbsp; Indonesia &nbsp;|&nbsp; Thailand</div>
+    </div>
+    <div style="background:#FEF3C7; border:1px solid #D97706; border-radius:8px; padding:12px;">
+      <div style="font-weight:700; color:#92400E; margin-bottom:4px;">Tier 2 — Indirectly Applicable</div>
+      <div style="font-size:0.8rem; color:#374151;">Council of Europe CETS 225 (via UK national implementation)</div>
+    </div>
+    <div style="background:#DBEAFE; border:1px solid #2563EB; border-radius:8px; padding:12px;">
+      <div style="font-weight:700; color:#1E40AF; margin-bottom:4px;">Tier 3 — Soft-Law Alignment</div>
+      <div style="font-size:0.8rem; color:#374151;">Fiji &nbsp;|&nbsp; OECD AI Principles &nbsp;|&nbsp; ISO 42001 &nbsp;|&nbsp; G7 Hiroshima Code</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 3 — OBLIGATIONS ══════════════ -->
+<div id="tab-obligations" class="tab-panel">
+
+  <!-- EU AI Act + GDPR -->
+  <div class="jur-section">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+      <span class="pill tier-1" style="border:1px solid #DC2626; font-size:0.8rem;">Tier 1</span>
+      <h2 style="font-size:1.15rem; font-weight:700;">European Union — AI Act (Regulation 2024/1689) + GDPR</h2>
+      <span class="pill badge-settled">SETTLED</span>
+      <span class="pill badge-contested">CONTESTED (scope)</span>
+    </div>
+    <p style="font-size:0.85rem; color:#6B7280; margin-bottom:14px;">Applies because EU users receive and act on AI output. The organisation is both a provider (places AI on EU market) and a deployer. Biometric processing and financial services use cases trigger high-risk classification under Annex III. GPAI dependency triggers Article 50 transparency. GDPR stacks on top of AI Act obligations — both apply in parallel.</p>
+
+    <div id="eu-obligations"></div>
+
+    <div class="section-title" style="font-size:0.9rem; color:#B45309;">Identified Gaps — EU</div>
+    <div class="gap-item">No conformity verification process confirmed for third-party GPAI providers (GPT-4, Claude, Gemini). Article 26(1) requires CE marking verification before deployment. No evidence of contractual clauses binding providers to supply technical documentation and conformity declarations.</div>
+    <div class="gap-item">Fundamental Rights Impact Assessment (FRIA) under Article 27 has not been conducted. Financial services deployer using biometric and GPAI systems in EU must complete FRIA before 2 August 2026.</div>
+    <div class="gap-item">No documented individual transparency notification mechanism for EU users subject to high-risk AI decisions (Article 26(6)). Required to inform individuals they are subject to a high-risk AI system.</div>
+    <div class="gap-item">GPAI transparency obligations (Article 50) have been in force since August 2025 — content generated by AI must be labelled as such. Confirm current labelling practices are compliant.</div>
+    <div class="gap-item">As a provider placing AI on the EU market, full provider obligations apply (Art. 9 risk management system, Art. 11 technical documentation, Art. 17 quality management system) — these are additional to deployer obligations and likely not yet implemented.</div>
+    <div class="gap-item">GDPR Article 9 lawful basis for biometric data processing in EU must be confirmed — explicit consent or other Article 9(2) basis required. Processing without a valid basis constitutes a direct GDPR violation (not merely a gap).</div>
+  </div>
+
+  <!-- UK -->
+  <div class="jur-section">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+      <span class="pill tier-1" style="border:1px solid #DC2626; font-size:0.8rem;">Tier 1</span>
+      <h2 style="font-size:1.15rem; font-weight:700;">United Kingdom — FCA / PRA / ICO</h2>
+      <span class="pill badge-settled">SETTLED</span>
+    </div>
+    <p style="font-size:0.85rem; color:#6B7280; margin-bottom:14px;">UK incorporation assumed as FCA and/or PRA authorised (confirm). No binding cross-sector AI law in force — sector regulators apply existing powers to AI. Key frameworks: FCA Consumer Duty (PS22/9), PRA SS1/23 model risk, ICO UK GDPR and AI &amp; Biometrics Strategy (updated March 2026).</p>
+
+    <div id="uk-obligations"></div>
+
+    <div class="section-title" style="font-size:0.9rem; color:#B45309;">Identified Gaps — UK</div>
+    <div class="gap-item">No documented AI governance framework mapped against FCA Consumer Duty outcomes (products and services outcome; price and value; consumer understanding; consumer support). AI in customer-facing financial services must demonstrably produce fair outcomes.</div>
+    <div class="gap-item">PRA SS1/23 model risk management compliance for AI models requires formal model inventory, validation framework, and independent review. Gap likely for AI systems not previously treated as "models" under the traditional framework.</div>
+    <div class="gap-item">ICO AI &amp; Biometrics Strategy updated March 2026 identifies biometric data and ADM as enforcement priorities. Confirm current biometric processing activities comply with UK GDPR Article 9 (special category) and UK GDPR Article 22 (automated decision-making). ICO ADM code of practice in development — draft expected for consultation; monitor final publication.</div>
+    <div class="gap-item">FCA "Mills Review" (launched January 2026) into AI reshaping retail financial services — monitor for new supervisory expectations emerging from this review by end 2026.</div>
+  </div>
+
+  <!-- Canada -->
+  <div class="jur-section">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+      <span class="pill tier-1" style="border:1px solid #DC2626; font-size:0.8rem;">Tier 1</span>
+      <h2 style="font-size:1.15rem; font-weight:700;">Canada — PIPEDA + Quebec Law 25</h2>
+      <span class="pill badge-settled">SETTLED</span>
+    </div>
+    <p style="font-size:0.85rem; color:#6B7280; margin-bottom:14px;">Canadian incorporation plus Canadian users triggers PIPEDA (federal) and Quebec Law 25 (if Quebec nexus — treat as present given financial services national operation). AIDA died January 2025; new federal privacy legislation expected with severe penalties (up to C$25M or 5% global revenue). PIPEDA data mobility amendments underway for financial data.</p>
+
+    <div id="ca-obligations"></div>
+
+    <div class="section-title" style="font-size:0.9rem; color:#B45309;">Identified Gaps — Canada</div>
+    <div class="gap-item">Quebec Law 25 Article 12 Privacy Impact Assessments for automated profiling systems: likely not completed for all AI systems in operation. Full enforcement active since September 2024.</div>
+    <div class="gap-item">No documented ADM disclosure mechanism for Quebec residents — Article 22 requires informing individuals when a decision is made exclusively through automated processing, explaining the logic and possible consequences.</div>
+    <div class="gap-item">No documented human review process satisfying Article 23 right to have a person review automated decisions — this is broader than GDPR Article 22 (applies to any automated decision, not only those with legal/significant effect).</div>
+    <div class="gap-item">New federal privacy legislation (expected late 2025/2026) will introduce severe penalties. Monitor Parliament and confirm compliance under new statute when enacted — assumed status [UNDER REVIEW] pending enactment confirmation.</div>
+  </div>
+
+  <!-- Indonesia -->
+  <div class="jur-section">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+      <span class="pill tier-1" style="border:1px solid #DC2626; font-size:0.8rem;">Tier 1</span>
+      <h2 style="font-size:1.15rem; font-weight:700;">Indonesia — UU PDP (Law No. 27/2022)</h2>
+      <span class="pill badge-settled">SETTLED</span>
+    </div>
+    <p style="font-size:0.85rem; color:#6B7280; margin-bottom:14px;">Indonesian incorporation brings full UU PDP compliance obligations effective 17 October 2024. Biometric data (including facial recognition, voice, iris) is classified as specific personal data requiring explicit consent. Indonesian DPA establishment in progress — enforcement expected to intensify once operational (targeted 2026). Draft Presidential Regulation on AI Ethics and Safety in harmonisation process.</p>
+
+    <div id="id-obligations"></div>
+
+    <div class="section-title" style="font-size:0.9rem; color:#B45309;">Identified Gaps — Indonesia</div>
+    <div class="gap-item">Confirm explicit consent framework for biometric data processing under UU PDP — separate, specific consent required for facial recognition and voice processing as "specific personal data."</div>
+    <div class="gap-item">Data Processing Officer designation and Records of Processing Activities under UU PDP — confirm whether Indonesian operations have designated responsible officer and completed processing records.</div>
+    <div class="gap-item">Implementing Regulation (Draft GR PDP) awaiting Presidential approval — review and prepare for any new obligations when enacted, particularly re: AI-based decision-making transparency.</div>
+  </div>
+
+  <!-- Thailand -->
+  <div class="jur-section">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+      <span class="pill tier-1" style="border:1px solid #DC2626; font-size:0.8rem;">Tier 1</span>
+      <h2 style="font-size:1.15rem; font-weight:700;">Thailand — PDPA + PDPC Enforcement</h2>
+      <span class="pill badge-settled">SETTLED</span>
+    </div>
+    <p style="font-size:0.85rem; color:#6B7280; margin-bottom:14px;">Thai incorporation. Thailand PDPA fully in force. PDPC enforcement is active and escalating — biometric data enforcement actions issued in 2025 (World iris scanning case, November 2025). PDPC Eagle Eye monitoring high-risk processing including biometrics. No standalone AI law yet; AI Act draft principles consulted mid-2025 with legislation expected 2026–27.</p>
+
+    <div id="th-obligations"></div>
+
+    <div class="section-title" style="font-size:0.9rem; color:#B45309;">Identified Gaps — Thailand</div>
+    <div class="gap-item">Biometric data consent must be freely given, informed, and not incentivised — review current consent mechanisms for facial recognition and voice processing in Thai operations against PDPC enforcement stance.</div>
+    <div class="gap-item">PDPC Eagle Eye monitoring of high-risk processing: confirm Thai operations have documented risk assessments for biometric AI systems and are prepared for potential regulatory inquiry.</div>
+    <div class="gap-item">Draft AI Act risk-based classification will likely prohibit or restrict certain biometric uses in public spaces — prepare preliminary gap analysis against draft principles published mid-2025.</div>
+  </div>
+
+  <!-- Fiji -->
+  <div class="jur-section">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+      <span class="pill tier-3" style="border:1px solid #2563EB; font-size:0.8rem;">Tier 3</span>
+      <h2 style="font-size:1.15rem; font-weight:700;">Fiji — Privacy Act 2021</h2>
+      <span class="pill badge-softlaw">SOFT-LAW / Basic Privacy</span>
+    </div>
+    <p style="font-size:0.85rem; color:#6B7280; margin-bottom:14px;">Fijian incorporation. No comprehensive data protection law. Privacy Act 2021 establishes basic privacy principles similar to GDPR but without equivalent enforcement infrastructure. No AI-specific regulation; AI framework planned for 2027 under National Digital Strategy 2025–2030. Regulatory burden is low, but ensure basic privacy principles are met and prepare for 2027 framework.</p>
+
+    <div id="fj-obligations"></div>
+
+    <div class="section-title" style="font-size:0.9rem; color:#B45309;">Identified Gaps — Fiji</div>
+    <div class="gap-item">No AI-specific obligations in force. Apply internal global standards (ISO 42001 alignment recommended) to Fijian operations as a proxy ahead of 2027 framework.</div>
+    <div class="gap-item">Monitor Fiji National Digital Strategy AI framework development — planned for 2027. No specific enforcement body yet; monitor for regulatory establishment.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB 4 — CROSS-CUTTING ══════════════ -->
+<div id="tab-crosscutting" class="tab-panel">
+
+  <p style="font-size:0.85rem; color:#6B7280; margin-bottom:20px;">These themes appear across multiple jurisdictions. Build controls once to the most demanding applicable standard — this satisfies all less-demanding versions simultaneously.</p>
+
+  <div class="cc-card">
+    <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">1. Automated Decision-Making Transparency &amp; Human Review</div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Every Tier 1 jurisdiction requires individuals to be informed when AI makes or materially influences decisions about them, and to have access to explanation and (in most cases) human review. The precise trigger differs — EU GDPR requires "legal or similarly significant effect"; Quebec Law 25 applies to <em>any</em> automated decision; Thailand PDPA and Indonesia UU PDP require transparency for decisions based on automated processing.</p>
+    <div style="margin-bottom:8px;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">EU AI Act / GDPR</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">UK (UK GDPR)</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">Canada (Quebec Law 25)</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">Indonesia</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">Thailand</span>
+    </div>
+    <div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:6px; padding:10px; font-size:0.85rem;">
+      <strong>Conservative approach:</strong> Design to Quebec Law 25 standard — disclose all automated decisions (not only those with legal/significant effect), explain logic and consequences, and provide a real human review pathway. This satisfies EU GDPR Article 22, UK GDPR Article 22, and PIPEDA simultaneously.
+    </div>
+    <div class="conflict-box">
+      <strong>Conflict:</strong> EU GDPR Article 22 applies only to decisions with "legal or similarly significant effects." Quebec Law 25 applies to <em>any</em> automated decision. Operating to Quebec standard globally will exceed what EU law strictly requires — which is preferable to creating jurisdiction-specific carve-outs. Flag this to legal counsel for sign-off.
+    </div>
+  </div>
+
+  <div class="cc-card">
+    <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">2. Biometric Data — Special Category Processing</div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Biometric data (facial recognition, voice patterns) is the highest-sensitivity data category across all five Tier 1 jurisdictions. Consent must be explicit, specific, informed, and freely given. In the EU, using biometrics to infer protected characteristics is prohibited (EU AI Act Article 5, EU-P05). In Thailand, enforcement actions for improper biometric consent have already been issued (November 2025). In Indonesia, biometrics are "specific personal data" requiring separate explicit consent.</p>
+    <div style="margin-bottom:8px;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">EU AI Act + GDPR</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">UK (ICO strategy)</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">Indonesia (UU PDP)</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">Thailand (PDPA)</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">Canada (PIPEDA)</span>
+    </div>
+    <div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:6px; padding:10px; font-size:0.85rem;">
+      <strong>Conservative approach:</strong> Conduct a biometric data audit across all jurisdictions. Map every AI system that processes facial, voice, or behavioural biometric data. For each: confirm explicit consent basis (separate from general terms); confirm no inference of protected characteristics (mandatory under EU AI Act Article 5); confirm data minimisation; implement 6-month retention with deletion schedule. Apply this standard globally.
+    </div>
+  </div>
+
+  <div class="cc-card">
+    <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">3. AI-Generated Content Labelling</div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Where AI generates content at scale (text, images, audio, video), labelling obligations apply. EU AI Act Article 50 (in force August 2025) requires machine-readable labelling and human-readable disclosure. UK ICO is developing positions on generative AI. The G7 Hiroshima Code of Conduct recommends labelling as a voluntary baseline.</p>
+    <div style="margin-bottom:8px;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">EU AI Act Art.50</span>
+      <span class="pill" style="background:#F3F4F6; color:#374151; border:1px solid #9CA3AF;">UK (developing)</span>
+      <span class="pill" style="background:#DBEAFE; color:#1E40AF; border:1px solid #2563EB;">G7 Hiroshima (soft)</span>
+    </div>
+    <div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:6px; padding:10px; font-size:0.85rem;">
+      <strong>Conservative approach:</strong> Apply EU Article 50 labelling standards globally — embed machine-readable metadata in all AI-generated content and provide clear user disclosure. This already represents best practice and pre-empts likely UK and other jurisdictions' requirements.
+    </div>
+  </div>
+
+  <div class="cc-card">
+    <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">4. Model Documentation &amp; Governance (Financial Services)</div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">EU AI Act requires technical documentation (Art. 11) and a quality management system (Art. 17) for providers. PRA SS1/23 requires model inventory, validation, and independent review. SR 11-7 (US — not directly applicable but global industry baseline) is the most detailed model risk framework. These obligations converge on: document every AI model, validate it independently, and review it regularly.</p>
+    <div style="margin-bottom:8px;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">EU AI Act</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">UK PRA SS1/23</span>
+      <span class="pill" style="background:#DBEAFE; color:#1E40AF; border:1px solid #2563EB;">NIST AI RMF (soft)</span>
+      <span class="pill" style="background:#DBEAFE; color:#1E40AF; border:1px solid #2563EB;">ISO 42001 (soft)</span>
+    </div>
+    <div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:6px; padding:10px; font-size:0.85rem;">
+      <strong>Conservative approach:</strong> Build a unified AI model inventory covering all jurisdictions, mapped to PRA SS1/23 requirements (most detailed binding framework). Add EU AI Act technical documentation fields for EU-market models. This single framework satisfies EU, UK, and aligns with ISO 42001. Use as basis for audit/regulatory submission in all jurisdictions.
+    </div>
+  </div>
+
+  <div class="cc-card">
+    <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">5. Third-Party GPAI Provider Due Diligence</div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">As a deployer of third-party GPAI (GPT-4, Claude, Gemini, Llama), the organisation inherits risk from its providers. Under EU AI Act Article 26, deployers must verify conformity declarations and contractually bind providers to supply technical documentation. Under UK FCA outsourcing rules and PRA SS3/19, material third-party AI dependencies require governance. Under PIPEDA accountability principle, the organisation remains accountable for third-party AI processing of Canadian personal data.</p>
+    <div style="margin-bottom:8px;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">EU AI Act Art.26</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">UK FCA/PRA outsourcing</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #DC2626;">Canada PIPEDA</span>
+    </div>
+    <div style="background:#F0FDF4; border:1px solid #86EFAC; border-radius:6px; padding:10px; font-size:0.85rem;">
+      <strong>Conservative approach:</strong> Implement a third-party AI due diligence framework. For each GPAI provider: obtain technical documentation and conformity declarations; insert EU AI Act compliance clauses into contracts; map to FCA outsourcing requirements; confirm PIPEDA accountability transfer mechanisms. Review annually.
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB 5 — ACTION PLAN ══════════════ -->
+<div id="tab-actionplan" class="tab-panel">
+
+  <p style="font-size:0.85rem; color:#6B7280; margin-bottom:20px;">Prioritised by enforcement risk, in-force status, and time-to-compliance. Grouped by horizon. Deliverable focus: gap assessment + audit/regulatory submission support.</p>
+
+  <div class="section-title" style="color:#DC2626;">🔴 Immediate (0–3 months)</div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#DC2626; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">1</span>
+      <span style="font-weight:700; font-size:0.95rem;">Biometric AI Audit — All Jurisdictions</span>
+      <span class="pill effort-very-high">Very High Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Map every AI system that processes biometric data (facial recognition, voice, iris). For each: confirm explicit consent basis; confirm no inference of protected characteristics; confirm data minimisation and retention schedules. EU prohibited practices (Article 5) have been in force since February 2025. Thailand PDPC is actively enforcing biometric violations. Indonesia UU PDP has been in force since October 2024.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">EU AI Act Art.5</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">UK ICO</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">Indonesia UU PDP</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">Thailand PDPA</span>
+      <span><strong>Owner:</strong> DPO + 1LOD Compliance</span>
+      <span><strong>Deadline:</strong> August 2026 (EU); immediate for TH/ID</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#DC2626; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">2</span>
+      <span style="font-weight:700; font-size:0.95rem;">EU GPAI Article 50 Compliance Check</span>
+      <span class="pill effort-medium">Medium Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">GPAI transparency obligations have been in force since 2 August 2025. AI-generated content must be labelled with machine-readable markers; users must be notified when interacting with AI. Confirm current content generation pipelines meet Article 50 requirements. This is an existing violation if not already implemented.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">EU AI Act Art.50</span>
+      <span><strong>Owner:</strong> Technology + Legal</span>
+      <span><strong>Deadline:</strong> Immediate (already in force)</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#DC2626; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">3</span>
+      <span style="font-weight:700; font-size:0.95rem;">Quebec Law 25 ADM Compliance Programme</span>
+      <span class="pill effort-high">High Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Quebec Law 25 AI provisions are fully in force. Required: (1) PIAs for all automated profiling systems (Art. 12); (2) disclosure mechanism notifying individuals of automated decisions, explaining logic and consequences (Art. 22); (3) documented human review process for all automated decisions (Art. 23). CAI enforcement is active with penalties up to C$25M or 4% worldwide turnover.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">Quebec Law 25</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">PIPEDA</span>
+      <span><strong>Owner:</strong> DPO + Legal (Canada)</span>
+      <span><strong>Deadline:</strong> Immediate</span>
+    </div>
+  </div>
+
+  <div class="section-title" style="color:#D97706;">🟡 Near-Term (3–12 months)</div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#D97706; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">4</span>
+      <span style="font-weight:700; font-size:0.95rem;">EU AI Act — Pre-Deployment Readiness for August 2026</span>
+      <span class="pill effort-very-high">Very High Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">High-risk deployer obligations apply 2 August 2026 — 62 days from report date. Required before that date: (1) Conformity verification for all GPAI providers used in EU (Art.26(1)); (2) Fundamental Rights Impact Assessment (Art.27); (3) Human oversight role assignment (Art.26(2)); (4) Logging and monitoring infrastructure (Art.26(5)); (5) Individual transparency notification mechanism (Art.26(6)); (6) Incident reporting pathway (Art.73). Additionally, as a provider: risk management system (Art.9), technical documentation (Art.11), quality management system (Art.17).</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">EU AI Act Art.26, 27, 73</span>
+      <span><strong>Owner:</strong> 1LOD Compliance + Technology + Legal</span>
+      <span><strong>Deadline:</strong> 2 August 2026</span>
+      <span><strong>Dependency:</strong> Action #1 (biometric audit) must complete first</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#D97706; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">5</span>
+      <span style="font-weight:700; font-size:0.95rem;">UK FCA Consumer Duty AI Governance Framework</span>
+      <span class="pill effort-high">High Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">FCA Consumer Duty requires AI in customer-facing financial services to demonstrably deliver fair outcomes across four areas. Document and test AI systems against: products &amp; services outcome; price &amp; value outcome; consumer understanding outcome; consumer support outcome. FCA Mills Review (launched January 2026) will generate new supervisory expectations by end 2026 — participate in any consultation. BoE/PRA practical guidance on Consumer Duty and AI expected by end 2026.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">FCA Consumer Duty</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">PRA SS1/23</span>
+      <span><strong>Owner:</strong> 1LOD Compliance + 2LOD Risk</span>
+      <span><strong>Deadline:</strong> Ongoing; before Mills Review output</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#D97706; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">6</span>
+      <span style="font-weight:700; font-size:0.95rem;">Third-Party GPAI Due Diligence Framework</span>
+      <span class="pill effort-high">High Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Across all GPAI providers (GPT-4, Claude, Gemini, Llama): obtain technical documentation and conformity declarations; insert EU AI Act compliance clauses; map to FCA outsourcing requirements; confirm PIPEDA accountability transfer. The EU AI Office's enforcement powers for GPAI providers take effect August 2026. HM Treasury is expected to designate major AI providers as Critical Third Parties by end 2026.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">EU AI Act Art.26</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">UK FCA outsourcing</span>
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">PIPEDA</span>
+      <span><strong>Owner:</strong> Legal + Procurement</span>
+      <span><strong>Deadline:</strong> Q3 2026</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#D97706; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">7</span>
+      <span style="font-weight:700; font-size:0.95rem;">Indonesia UU PDP Compliance — Biometric Data</span>
+      <span class="pill effort-medium">Medium Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Full compliance with UU PDP required since 17 October 2024. Priority: (1) explicit consent framework for biometric "specific personal data"; (2) Records of Processing Activities for Indonesian entity; (3) prepare for Indonesian DPA establishment and enforcement (targeted 2026). Monitor implementing regulation (Draft GR PDP) for new AI-specific obligations.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#FEE2E2; color:#991B1B;">Indonesia UU PDP</span>
+      <span><strong>Owner:</strong> DPO + Legal (Indonesia)</span>
+      <span><strong>Deadline:</strong> Immediate (already overdue)</span>
+    </div>
+  </div>
+
+  <div class="section-title" style="color:#7C3AED;">🟣 Medium-Term (12–24 months) &amp; Monitor</div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#7C3AED; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">8</span>
+      <span style="font-weight:700; font-size:0.95rem;">ISO 42001 AI Management System — Global Baseline</span>
+      <span class="pill effort-high">High Effort</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">ISO/IEC 42001:2023 is increasingly referenced in procurement, contracts, and regulatory submissions across all jurisdictions. Certification provides a documented baseline for audit and regulatory submissions in UK, Canada, Indonesia, and Thailand, and aligns with EU AI Act quality management requirements. Recommended as the multi-jurisdictional governance foundation.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#DBEAFE; color:#1E40AF;">ISO 42001</span>
+      <span class="pill" style="background:#DBEAFE; color:#1E40AF;">EU AI Act Art.17</span>
+      <span><strong>Owner:</strong> 2LOD Risk</span>
+      <span><strong>Deadline:</strong> 12–18 months</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#7C3AED; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">9</span>
+      <span style="font-weight:700; font-size:0.95rem;">Monitor: Canada Federal Privacy Legislation</span>
+      <span class="pill effort-low">Low Effort (now)</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">AIDA died January 2025. New federal privacy statute expected with penalties up to C$25M or 5% global revenue. Confirm whether legislation has been introduced and enacted since report date. When enacted, map compliance requirements and identify gaps against current PIPEDA posture.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#EDE9FE; color:#5B21B6;">PENDING</span>
+      <span><strong>Owner:</strong> Legal (Canada)</span>
+      <span><strong>Action:</strong> Monitor Parliament.ca quarterly</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span style="background:#7C3AED; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; flex-shrink:0;">10</span>
+      <span style="font-weight:700; font-size:0.95rem;">Monitor: Thailand AI Act + Indonesia AI Perpres</span>
+      <span class="pill effort-low">Low Effort (now)</span>
+    </div>
+    <p style="font-size:0.85rem; color:#374151; margin-bottom:8px;">Thailand's ETDA published draft AI legislation principles mid-2025 with legislation expected 2026–27. Indonesia's Presidential Regulation on AI Ethics and Safety completed harmonisation process and is pending Presidential signature. Both will introduce risk-based classification that may restrict current AI deployments. Begin gap analysis against draft principles now.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.8rem;">
+      <span class="pill" style="background:#EDE9FE; color:#5B21B6;">PENDING</span>
+      <span><strong>Owner:</strong> Legal (ASEAN) + Compliance</span>
+      <span><strong>Deadline:</strong> Monitor; pre-gap analysis Q3 2026</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB 6 — SOURCES & CONFIDENCE ══════════════ -->
+<div id="tab-sources" class="tab-panel">
+
+  <div class="freshness-box">
+    This report reflects regulatory positions as verified through live web search and primary source review on <strong>31 May 2026</strong>. Sources marked [PENDING] or [UNDER REVIEW] must be rechecked before use in live compliance programmes.
+  </div>
+
+  <div class="section-title">Sources Register</div>
+  <div style="overflow-x:auto; margin-bottom:24px;">
+    <table style="width:100%; border-collapse:collapse; font-size:0.8rem; background:#fff; border:1px solid #E5E7EB; border-radius:8px; overflow:hidden;">
+      <thead>
+        <tr style="background:#F3F4F6; border-bottom:1px solid #E5E7EB;">
+          <th style="padding:8px 10px; text-align:left; font-weight:600;">Obligation</th>
+          <th style="padding:8px 10px; text-align:left; font-weight:600;">Claim</th>
+          <th style="padding:8px 10px; text-align:left; font-weight:600;">Source</th>
+          <th style="padding:8px 10px; text-align:left; font-weight:600;">Tier</th>
+          <th style="padding:8px 10px; text-align:left; font-weight:600;">Citation</th>
+          <th style="padding:8px 10px; text-align:left; font-weight:600;">Confidence</th>
+          <th style="padding:8px 10px; text-align:left; font-weight:600;">Verified</th>
+        </tr>
+      </thead>
+      <tbody id="sources-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="section-title">Unknowns Register</div>
+  <div id="unknowns-container"></div>
+
+  <div style="background:#0F172A; color:#94A3B8; border-radius:8px; padding:16px; font-size:0.8rem; margin-top:20px; line-height:1.6;">
+    <strong style="color:#F8FAFC;">Limitations — State Clearly</strong><br>
+    1. <strong>This is research, not legal advice.</strong> All positions, including those marked [SETTLED], must be confirmed with qualified legal counsel in each jurisdiction before use in live compliance programmes.<br>
+    2. <strong>AI regulation is evolving rapidly.</strong> [PENDING] and [UNDER REVIEW] positions must be rechecked. The EU AI Act high-risk obligations apply in 62 days. Canada's new federal privacy law is expected but status unconfirmed at report date.<br>
+    3. <strong>Enforcement is uneven.</strong> Thailand and the EU are the most enforcement-active jurisdictions for biometric AI. Indonesia's DPA is not yet operational. Fiji's enforcement infrastructure is nascent.
+  </div>
+
+</div>
+</div><!-- /main container -->
+
+<script>
+// ─────────── DATA ───────────
+const SOURCES = [
+  { id:"EU-001", claim:"Biometric categorisation to infer protected characteristics prohibited", source:"EU AI Act Regulation 2024/1689", tier:1, citation:"Article 5(1)(g)", url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401689", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"EU-002", claim:"Real-time remote biometric identification in public spaces prohibited", source:"EU AI Act Regulation 2024/1689", tier:1, citation:"Article 5(1)(d)", url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401689", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"EU-003", claim:"GPAI transparency — AI-generated content must be labelled; in force August 2025", source:"EU AI Act Regulation 2024/1689", tier:1, citation:"Article 50", url:"https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"EU-004", claim:"Deployer fundamental rights impact assessment required before deployment in financial services", source:"EU AI Act Regulation 2024/1689", tier:1, citation:"Article 27", url:"https://artificialintelligenceact.eu/article/26/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"EU-005", claim:"Deployer must verify CE marking and conformity declaration from provider", source:"EU AI Act Regulation 2024/1689", tier:1, citation:"Article 26(1)", url:"https://artificialintelligenceact.eu/article/26/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"EU-006", claim:"High-risk AI obligations apply from 2 August 2026", source:"EU AI Act timeline — EU Commission", tier:1, citation:"Article 113 phasing", url:"https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"EU-007", claim:"GDPR Article 22 automated decision-making right to explanation applies in parallel to AI Act", source:"EU GDPR Regulation 2016/679", tier:1, citation:"Article 22", url:"https://gdpr-info.eu/art-22-gdpr/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"EU-008", claim:"Biometric data = special category requiring explicit consent under GDPR", source:"EU GDPR Regulation 2016/679", tier:1, citation:"Article 9", url:"https://gdpr-info.eu/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"UK-001", claim:"FCA does not plan AI-specific rules; existing frameworks apply including Consumer Duty", source:"FCA — AI and the FCA: our approach", tier:1, citation:"FCA website, April 2026", url:"https://www.fca.org.uk/firms/innovation/ai-approach", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"UK-002", claim:"PRA/BoE plan practical guidance on Consumer Duty and AI by end 2026", source:"Global Policy Watch — UK FS Regulators AI 2026", tier:2, citation:"April 2026 analysis", url:"https://www.globalpolicywatch.com/2026/04/uk-financial-services-regulators-approach-to-artificial-intelligence-in-2026/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"UK-003", claim:"ICO AI and Biometrics Strategy updated March 2026; biometric data and ADM are enforcement priorities", source:"ICO — AI and biometrics strategy update March 2026", tier:1, citation:"ICO March 2026 update", url:"https://ico.org.uk/about-the-ico/our-information/our-strategies-and-plans/artificial-intelligence-and-biometrics-strategy/ai-and-biometrics-strategy-update-march-2026/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"UK-004", claim:"ICO developing ADM code of practice — draft ADM guidance in consultation", source:"ICO — AI and biometrics strategy", tier:1, citation:"Our plan of action", url:"https://ico.org.uk/about-the-ico/our-information/our-strategies-and-plans/artificial-intelligence-and-biometrics-strategy/our-plan-of-action/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"CA-001", claim:"Quebec Law 25 fully in force since September 2024; PIAs, ADM disclosure, human review required", source:"Quebec Law 25 — Augure AI 2026 guide", tier:2, citation:"Articles 12, 22, 23 Law 25", url:"https://augureai.ca/blog/law-25-ai-compliance-guide-quebec", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"CA-002", claim:"AIDA died on order paper January 2025; new federal privacy statute expected with C$25M / 5% penalties", source:"McInnes Cooper — Demise of AIDA; Osler 2026 priorities", tier:2, citation:"2025/2026 analysis", url:"https://www.mcinnescooper.com/publications/the-demise-of-the-artificial-intelligence-and-data-act-aida-5-key-lessons/", confidence:"PENDING", verified:"2026-05-31" },
+  { id:"ID-001", claim:"Indonesia UU PDP in force since 17 October 2024; biometric data = specific personal data requiring explicit consent", source:"ICLG Indonesia Data Protection 2025-2026", tier:2, citation:"Law No. 27/2022", url:"https://iclg.com/practice-areas/data-protection-laws-and-regulations/indonesia", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"ID-002", claim:"Indonesian DPA establishment targeted 2026; draft implementing regulation (GR PDP) awaiting Presidential approval", source:"Chambers Data Protection & Privacy 2026 Indonesia", tier:2, citation:"Early 2026 status", url:"https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/indonesia/trends-and-developments", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"TH-001", claim:"Thailand PDPC issued enforcement order November 2025 suspending biometric iris scanning project; consent must be freely given", source:"Nation Thailand — PDPC enforcement action", tier:1, citation:"November 2025 administrative order", url:"https://www.nationthailand.com/news/general/40058731", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"TH-002", claim:"Thailand PDPA biometric data is sensitive data with heightened compliance requirements; PDPC Eagle Eye active", source:"Mahanakorn Partners — Thailand PDPA biometric", tier:2, citation:"2025-2026 analysis", url:"https://mahanakornpartners.com/thailand-pdpa-and-biometric-data-regulatory-enforcement-and-lessons-from-the-world-iris-scanning-case/", confidence:"SETTLED", verified:"2026-05-31" },
+  { id:"FJ-001", claim:"Fiji Privacy Act 2021 provides basic privacy principles; no AI-specific regulation; AI framework planned 2027", source:"DLA Piper Data Protection Laws — Fiji", tier:2, citation:"2025 status", url:"https://www.dlapiperdataprotection.com/index.html?t=law&c=FJ", confidence:"SOFT-LAW", verified:"2026-05-31" },
+];
+
+const UNKNOWNS = [
+  { topic:"Canada federal privacy legislation status", reason:"New statute expected late 2025 / early 2026 but enactment not confirmed in research. AIDA dead. Replacement legislation status [UNDER REVIEW].", recommendation:"Check Parliament.ca immediately. If enacted, map obligations against current PIPEDA posture and identify gaps." },
+  { topic:"EU AI Act 'significant risk' qualifier scope", reason:"Article 6(3) qualifier — whether all Annex III use cases are automatically high-risk — is subject to active interpretive dispute. Commission guidance in development.", recommendation:"Apply conservative approach: treat all Annex III use cases (including financial services AI and biometric AI) as high-risk until Commission guidance confirms otherwise. Confirm with EU legal counsel." },
+  { topic:"FCA authorisation status — UK entity", reason:"UK entity assumed to be FCA/PRA authorised (financial services, large firm, UK incorporation) but not confirmed by user. FCA/PRA expectations apply directly only to authorised firms.", recommendation:"Confirm FCA/PRA authorisation scope for UK entity. If authorised, SS1/23 and Consumer Duty obligations confirmed. If not, ICO and UK GDPR obligations still apply but FCA/PRA framework does not." },
+  { topic:"EU AI Act provider obligations applicability", reason:"Organisation is 'both' provider and deployer. Placing AI systems on EU market as provider triggers Article 9, 11, 17 obligations in addition to deployer obligations. Exact threshold for 'placing on market' for API-only access is [CONTESTED].", recommendation:"Obtain qualified EU legal advice on whether and how provider obligations apply to specific AI systems offered in EU. Do not assume only deployer obligations apply." },
+  { topic:"Indonesia implementing regulation (Draft GR PDP)", reason:"Draft completed harmonisation and sent to State Secretary. Timing of Presidential approval unknown. May introduce new AI-specific transparency requirements.", recommendation:"Monitor Komdigi (Ministry of Communications and Digital) announcements. Review Draft GR PDP when published for AI decision-making provisions." },
+  { topic:"Thailand AI Act draft — scope and timeline", reason:"ETDA public hearings on draft AI legislation principles held mid-2025. Legislation expected 2026-27 but no confirmed parliamentary timetable.", recommendation:"Obtain and review draft principles from ETDA. Begin gap analysis against AI systems operating in Thailand." },
+];
+
+const EU_OBLIGATIONS = [
+  { id:"EU-001", title:"Prohibited practices audit — biometric categorisation", req:"Article 5(1)(g) prohibits AI systems that categorise individuals based on biometric data to infer or deduce race, political opinions, trade union membership, religious beliefs, cultural or linguistic background, sexual orientation, or health status. This prohibition has been in force since 2 February 2025.", who:"Both (Provider + Deployer)", inForce:"2 February 2025", consequence:"Up to €35M or 7% global annual turnover", confidence:"SETTLED", source:"EU AI Act Art. 5(1)(g)", action:"Audit all biometric AI systems. Confirm none infer or are capable of inferring protected characteristics from voice, facial, or behavioural data. Implement technical controls and document audit findings." },
+  { id:"EU-002", title:"Prohibited practice — real-time remote biometric ID in public spaces", req:"Article 5(1)(d) prohibits real-time remote biometric identification systems in publicly accessible spaces unless narrow law enforcement exemptions apply. In force since 2 February 2025. This is absolute for non-law-enforcement actors.", who:"Both", inForce:"2 February 2025", consequence:"Up to €35M or 7% global annual turnover", confidence:"SETTLED", source:"EU AI Act Art. 5(1)(d)", action:"Confirm no AI system performs real-time remote biometric identification in publicly accessible spaces in the EU. If any system could be construed as doing so, obtain EU legal advice immediately." },
+  { id:"EU-003", title:"GPAI transparency — AI-generated content labelling (Art. 50)", req:"Article 50 requires that AI-generated text, images, audio, and video be labelled with machine-readable markers disclosing their artificial origin. Operators of chatbots must disclose the AI nature of the interaction. In force since 2 August 2025.", who:"Both", inForce:"2 August 2025", consequence:"€15M or 3% global annual turnover (general obligations breach)", confidence:"SETTLED", source:"EU AI Act Art. 50", action:"Implement C2PA or equivalent machine-readable watermarking on all AI-generated content distributed in the EU. Add disclosure notices to all customer-facing AI interactions. Verify compliance with EU AI Office guidelines on Article 50 implementation." },
+  { id:"EU-004", title:"Deployer — fundamental rights impact assessment (FRIA)", req:"Article 27 requires deployers of high-risk AI systems in credit, insurance, employment, or essential services to conduct a FRIA before deployment. The FRIA must cover: the processes for deployment, categories of affected persons, specific risks to fundamental rights, measures to address those risks. FRIA must integrate with GDPR DPIA.", who:"Deployer", inForce:"2 August 2026", consequence:"Part of general deployer obligations; €15M or 3%", confidence:"SETTLED", source:"EU AI Act Art. 27", action:"Design and conduct FRIA for all EU-deployed AI systems in financial services (especially credit-related and biometric). Integrate with existing GDPR DPIA process. Retain documentation for regulatory submission." },
+  { id:"EU-005", title:"Deployer — conformity verification and CE marking", req:"Article 26(1) requires deployers to verify that AI systems have CE marking and a Declaration of Conformity before deployment. Deployers must not deploy systems without these.", who:"Deployer", inForce:"2 August 2026", consequence:"€15M or 3%", confidence:"SETTLED", source:"EU AI Act Art. 26(1)", action:"Contact all GPAI providers (OpenAI, Anthropic, Google, Meta) and request: (1) confirmation of EU AI Act registration status; (2) CE marking / Declaration of Conformity for high-risk applications; (3) technical documentation. Insert contractual clauses obliging providers to maintain and update these." },
+  { id:"EU-006", title:"Deployer — human oversight assignment", req:"Article 26(2) and Article 14 require deployers to assign specific individuals with the competence, authority, and tools to understand the AI system's capabilities and limitations, monitor its operation, and intervene or halt the system. Human-in-the-loop is confirmed — this formalises the requirement.", who:"Deployer", inForce:"2 August 2026", confidence:"SETTLED", source:"EU AI Act Art. 26(2), 14", action:"Define and document human oversight roles for each high-risk AI system. Ensure oversight personnel have received training on the specific AI system. Document their authority to override or halt." },
+  { id:"EU-007", title:"Deployer — individual transparency notification", req:"Article 26(6) and Article 13 require deployers to notify individuals subject to high-risk AI decisions that they are subject to such a system and provide meaningful information about its purpose, logic, and the right to contest.", who:"Deployer", inForce:"2 August 2026", confidence:"SETTLED", source:"EU AI Act Art. 26(6), 13", action:"Design individual notification mechanism for EU customers subject to high-risk AI decisions. Include: disclosure that an AI system is in use; what it does; right to explanation; right to contest. Integrate into customer communications." },
+  { id:"EU-008", title:"Deployer — logging, monitoring, and incident reporting", req:"Article 26(5) requires log retention (minimum 6 months). Article 73 requires reporting of serious incidents to the provider and to the relevant national supervisory authority.", who:"Deployer", inForce:"2 August 2026", confidence:"SETTLED", source:"EU AI Act Art. 26(5), 73", action:"Implement logging for all high-risk AI system operations. Define 'serious incident' criteria. Establish incident reporting pathway to providers and to national market surveillance authority (per EU member state of operation)." },
+  { id:"GDPR-001", title:"GDPR Art. 22 — Automated individual decision-making", req:"Article 22 GDPR gives individuals the right not to be subject to solely automated decisions with legal or similarly significant effects. Applies in parallel to EU AI Act. Right to human review, explanation, and to contest the decision.", who:"Both (as data controller)", inForce:"In force (GDPR applies)", confidence:"SETTLED", source:"EU GDPR Art. 22", action:"Map all AI-driven decisions affecting EU individuals. Where decisions have legal or significant effect (e.g. credit decisions, insurance underwriting), implement: explanation mechanism; human review pathway; documented appeals process." },
+  { id:"GDPR-002", title:"GDPR Art. 9 — Biometric data lawful basis", req:"Biometric data is special category data under Article 9. Processing requires an explicit consent basis (Art. 9(2)(a)) or another listed basis (employment necessity, vital interests, etc.). Standard privacy notice consent is insufficient.", who:"Both", inForce:"In force (GDPR applies)", confidence:"SETTLED", source:"EU GDPR Art. 9", action:"Confirm lawful basis for all biometric data processing of EU individuals. If relying on consent, confirm it is explicit, granular, and freely given. Document basis in ROPA. Integrate with FRIA." },
+];
+
+const UK_OBLIGATIONS = [
+  { id:"UK-001", title:"UK GDPR Art. 22 — Automated decision-making", req:"Mirrors EU GDPR Art. 22. Individuals have the right not to be subject to solely automated decisions with legal or similarly significant effects. Right to explanation, human review, and to contest. ICO is developing a statutory ADM code of practice.", who:"Both", inForce:"In force", confidence:"SETTLED", source:"UK GDPR Art. 22; ICO AI guidance", action:"Map all AI-driven decisions affecting UK individuals. Implement explanation, human review, and appeals mechanisms. Monitor ICO ADM code of practice for additional requirements on publication." },
+  { id:"UK-002", title:"FCA Consumer Duty — fair AI outcomes", req:"The Consumer Duty (PS22/9) requires FCA-authorised firms to deliver good outcomes for retail customers across four areas. AI in customer-facing financial services must be assessed against: products & services outcome; price & value; consumer understanding; consumer support. The FCA expects firms to demonstrate good outcomes, not merely process compliance.", who:"Deployer (FCA-authorised)", inForce:"In force (Consumer Duty in force July 2023)", confidence:"SETTLED", source:"FCA Consumer Duty PS22/9; FCA AI approach page", action:"Document how each AI system used in retail financial services contributes to each Consumer Duty outcome. Test for unintended harmful outcomes (e.g. biased pricing, discriminatory product availability). Prepare evidence for potential FCA review." },
+  { id:"UK-003", title:"PRA SS1/23 — Model risk management", req:"PRA Supervisory Statement SS1/23 sets out model risk management expectations for PRA-regulated firms. Requires: model inventory; model tiering by risk; validation framework; independent model review; governance and oversight. AI systems used in regulatory capital, risk management, or customer-facing decisions are within scope.", who:"Both (PRA-regulated entity)", inForce:"In force (published September 2023)", confidence:"SETTLED", source:"PRA SS1/23", action:"Confirm AI models are included in the PRA model inventory. Establish validation and independent review arrangements for AI models in scope. Map AI governance arrangements to SS1/23 requirements. Identify models not currently covered." },
+  { id:"UK-004", title:"ICO — Biometric data and UK GDPR", req:"ICO AI and Biometrics Strategy (updated March 2026) identifies biometric processing as an enforcement priority. UK GDPR Article 9 requires explicit consent or alternative lawful basis for biometric special category data. ICO has stated it will take enforcement action where biometric data is processed without adequate safeguards.", who:"Both", inForce:"In force; enforcement priority 2025-26", confidence:"SETTLED", source:"ICO AI & Biometrics Strategy March 2026", action:"Confirm UK GDPR Article 9 lawful basis for all biometric processing in UK operations. Conduct DPIA for biometric AI systems. Review and update privacy notices. Prepare for potential ICO inquiry — maintain comprehensive documentation." },
+];
+
+const CA_OBLIGATIONS = [
+  { id:"CA-001", title:"PIPEDA — Accountability and transparency for AI processing", req:"PIPEDA accountability principle requires the organisation to document AI-based decisions affecting Canadians and to respond to individual access requests. Transparency principle requires informing individuals of how AI is used to process their personal information. OPC has published AI guidance recommending privacy-by-design.", who:"Both", inForce:"In force", confidence:"SETTLED", source:"PIPEDA; OPC AI guidance", action:"Document all AI systems processing Canadian personal data. Update privacy notices to describe AI use. Establish process for access requests involving AI-generated data. Confirm contracts with GPAI providers meet PIPEDA accountability requirements." },
+  { id:"CA-002", title:"Quebec Law 25 Art. 12 — Privacy Impact Assessment for automated profiling", req:"Section 12.1 of Law 25 requires a Privacy Impact Assessment before any automated processing that creates a profile of an individual. The PIA must assess the risks of the automated processing and document measures taken to mitigate those risks. Penalties up to C$25M or 4% worldwide turnover.", who:"Both", inForce:"In force since September 2024", consequence:"Up to C$25M or 4% worldwide turnover", confidence:"SETTLED", source:"Quebec Law 25, Section 12.1; CAI guidance", action:"Conduct PIAs for all AI systems used in Quebec that create profiles of individuals. Maintain PIA documentation. Establish review cycle for PIAs when AI systems are modified." },
+  { id:"CA-003", title:"Quebec Law 25 Art. 22 — Right to know of automated decisions", req:"Section 22 requires the organisation to inform individuals when a decision is made exclusively through automated processing — disclosing the fact of automated processing, the type of information used, and the principal reasons or factors that led to the decision.", who:"Deployer", inForce:"In force since September 2024", confidence:"SETTLED", source:"Quebec Law 25, Section 22", action:"Implement disclosure mechanism for automated decisions affecting Quebec residents. Notice must include: confirmation that the decision was automated; the data used; the principal factors in the decision. This is broader than EU GDPR Art. 22 — applies to any automated decision, not only legally significant ones." },
+  { id:"CA-004", title:"Quebec Law 25 Art. 23 — Right to human review", req:"Section 23 gives individuals the right to have a person review any decision made exclusively through automated processing, and the right to present observations to that person. The organisation must inform the individual of this right when the automated decision is communicated.", who:"Deployer", inForce:"In force since September 2024", confidence:"SETTLED", source:"Quebec Law 25, Section 23", action:"Establish and document a human review process for automated decisions affecting Quebec residents. Define who conducts reviews, their authority, and the process for receiving and acting on individual observations. Integrate into customer communications and complaints handling." },
+];
+
+const ID_OBLIGATIONS = [
+  { id:"ID-001", title:"UU PDP — Specific personal data (biometric) — explicit consent", req:"Indonesia UU PDP (Law No. 27/2022) classifies biometric data (including facial recognition and voice) as 'specific personal data' requiring explicit, separate consent. General consent in terms of service is insufficient. In force since 17 October 2024.", who:"Both", inForce:"17 October 2024", confidence:"SETTLED", source:"Indonesia UU PDP Law No. 27/2022", action:"Review consent mechanisms for biometric processing in Indonesian operations. Ensure separate, explicit consent is obtained for facial recognition and voice processing. Update privacy notices and consent flows." },
+  { id:"ID-002", title:"UU PDP — Data processing accountability and records", req:"UU PDP requires data controllers and processors to maintain records of processing activities, designate a responsible officer for personal data protection, and implement adequate security measures. Implementing regulation (GR PDP) pending.", who:"Both", inForce:"17 October 2024", confidence:"SETTLED", source:"Indonesia UU PDP Law No. 27/2022", action:"Designate a personal data protection officer for Indonesian entity. Complete Records of Processing Activities. Review security measures for AI systems processing personal data. Prepare for Indonesian DPA establishment and registration requirements." },
+];
+
+const TH_OBLIGATIONS = [
+  { id:"TH-001", title:"Thailand PDPA — Biometric data as sensitive data", req:"Thailand PDPA classifies biometric data as sensitive personal data requiring explicit consent. Consent must be freely given — the PDPC November 2025 enforcement action confirmed that incentivised consent (e.g. rewards for biometric data) is not freely given and is invalid. PDPC Eagle Eye monitoring high-risk processing.", who:"Both", inForce:"In force (PDPA fully in force)", confidence:"SETTLED", source:"Thailand PDPA; PDPC November 2025 enforcement order", action:"Conduct biometric consent audit for Thai operations. Confirm all biometric consent is freely given, specific, informed, and unambiguous. Remove any incentive structures tied to biometric data provision. Ensure PDPC-standard documentation is maintained." },
+  { id:"TH-002", title:"Thailand PDPA — Data subject rights for AI processing", req:"PDPA provides data subjects with rights to access, rectification, erasure, restriction, portability, and objection. For automated processing using sensitive data (including biometrics), heightened obligations apply. PDPC has signalled it will apply PDPA sharply to AI systems touching biometrics.", who:"Both", inForce:"In force", confidence:"SETTLED", source:"Thailand PDPA; Mahanakorn Partners analysis 2026", action:"Map Thai data subject rights implementation for AI systems processing biometric or other sensitive data. Ensure mechanisms for rights requests are in place. Prepare for PDPC inquiry with documented processing records." },
+];
+
+const FJ_OBLIGATIONS = [
+  { id:"FJ-001", title:"Fiji Privacy Act 2021 — Basic privacy principles", req:"The Privacy Act 2021 establishes basic privacy principles including consent, data security, transparency, and purpose limitation. There is no AI-specific regulation and no comprehensive data protection law. The Privacy Act applies to government agencies, organisations, and businesses.", who:"Both", inForce:"In force (Privacy Act 2021)", confidence:"SOFT-LAW", source:"Fiji Privacy Act 2021; DLA Piper", action:"Ensure Fijian operations comply with Privacy Act 2021 basic principles. Apply internal global AI governance standards as a proxy (ISO 42001 alignment recommended). Monitor Fiji National Digital Strategy AI framework development (2027)." },
+];
+
+function renderObligations(containerId, obligations) {
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = obligations.map(o => `
+    <div class="obl-card">
+      <div class="obl-header" onclick="toggleObl(this)">
+        <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:0;">
+          <span style="font-size:0.7rem; color:#6B7280; font-family:monospace; white-space:nowrap;">${o.id}</span>
+          <span style="font-weight:600; font-size:0.875rem;">${o.title}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0; margin-left:8px;">
+          <span style="font-size:0.75rem; color:#6B7280; white-space:nowrap;">${o.inForce}</span>
+          <span class="pill badge-${o.confidence.toLowerCase().replace(' ','-').replace('[','').replace(']','').replace('soft-law','softlaw').replace('under review','review')}">${o.confidence}</span>
+          <span style="color:#9CA3AF; font-size:1rem;">▸</span>
+        </div>
+      </div>
+      <div class="obl-body">
+        <div style="margin-bottom:10px;"><strong>Requirement:</strong> <span style="font-size:0.85rem; color:#374151;">${o.req}</span></div>
+        <div style="margin-bottom:10px;"><strong>Applies to:</strong> <span style="font-size:0.85rem;">${o.who}</span></div>
+        ${o.consequence ? `<div style="margin-bottom:10px;"><strong>Non-compliance risk:</strong> <span style="font-size:0.85rem; color:#DC2626;">${o.consequence}</span></div>` : ''}
+        <div style="margin-bottom:10px;"><strong>Source:</strong> <span style="font-size:0.85rem; color:#6B7280;">${o.source}</span></div>
+        <div style="background:#EFF6FF; border-left:3px solid #2563EB; padding:10px; border-radius:0 6px 6px 0; font-size:0.85rem;"><strong>Action needed:</strong> ${o.action}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleObl(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('span:last-child');
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '▾' : '▸';
+}
+
+function renderSources() {
+  const tbody = document.getElementById('sources-tbody');
+  if(!tbody) return;
+  tbody.innerHTML = SOURCES.map((s,i) => `
+    <tr class="source-row" style="border-bottom:1px solid #E5E7EB;">
+      <td style="padding:7px 10px; font-family:monospace; font-size:0.75rem;">${s.id}</td>
+      <td style="padding:7px 10px; font-size:0.78rem;">${s.claim}</td>
+      <td style="padding:7px 10px; font-size:0.78rem;"><a href="${s.url}" target="_blank" style="color:#2563EB;">${s.source}</a></td>
+      <td style="padding:7px 10px; text-align:center;"><span class="pill" style="background:#F3F4F6; color:#374151;">T${s.tier}</span></td>
+      <td style="padding:7px 10px; font-size:0.75rem; color:#6B7280;">${s.citation}</td>
+      <td style="padding:7px 10px;"><span class="pill badge-${s.confidence.toLowerCase().replace(' ','-').replace('[','').replace(']','').replace('soft-law','softlaw').replace('under review','review')}">${s.confidence}</span></td>
+      <td style="padding:7px 10px; font-size:0.75rem; color:#6B7280;">${s.verified}</td>
+    </tr>
+  `).join('');
+}
+
+function renderUnknowns() {
+  const el = document.getElementById('unknowns-container');
+  if(!el) return;
+  el.innerHTML = UNKNOWNS.map(u => `
+    <div class="unknown-card">
+      <div style="font-weight:600; margin-bottom:4px;">${u.topic}</div>
+      <div style="font-size:0.85rem; color:#374151; margin-bottom:6px;"><strong>Why unknown:</strong> ${u.reason}</div>
+      <div style="font-size:0.85rem; color:#374151;"><strong>Recommendation:</strong> ${u.recommendation}</div>
+    </div>
+  `).join('');
+}
+
+// ─────────── MAP ───────────
+function initMap() {
+  const tier1EU = ['AUT','BEL','BGR','CYP','CZE','DEU','DNK','EST','ESP','FIN','FRA','GRC','HRV','HUN','IRL','ITA','LTU','LUX','LVA','MLT','NLD','POL','PRT','ROU','SVK','SVN','SWE','ISL','LIE','NOR'];
+  const tier1Other = ['GBR','CAN','IDN','THA'];
+  const tier3 = ['FJI'];
+
+  const mapData = [
+    { type:'choropleth', locations: tier1EU, z: tier1EU.map(()=>1), colorscale:[[0,'#FEE2E2'],[1,'#FEE2E2']], showscale:false, marker:{line:{color:'#DC2626',width:0.5}}, hovertemplate:'%{location}<br>Tier 1 — Directly Applicable<extra></extra>' },
+    { type:'choropleth', locations: tier1Other, z: tier1Other.map(()=>1), colorscale:[[0,'#FEE2E2'],[1,'#FEE2E2']], showscale:false, marker:{line:{color:'#DC2626',width:0.5}}, hovertemplate:'%{location}<br>Tier 1 — Directly Applicable<extra></extra>' },
+    { type:'choropleth', locations: tier3, z: tier3.map(()=>3), colorscale:[[0,'#DBEAFE'],[1,'#DBEAFE']], showscale:false, marker:{line:{color:'#2563EB',width:0.5}}, hovertemplate:'%{location}<br>Tier 3 — Soft-Law Alignment<extra></extra>' },
+  ];
+
+  const layout = {
+    geo:{ showframe:false, showcoastlines:true, coastlinecolor:'#CBD5E1', showland:true, landcolor:'#F1F5F9', showocean:true, oceancolor:'#EFF6FF', showlakes:false, projection:{type:'natural earth'} },
+    margin:{l:0,r:0,t:0,b:0}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', height:400
+  };
+
+  const jurInfo = {
+    'GBR': { name:'United Kingdom', tier:1, trigger:'UK incorporation; FCA/PRA authorised; UK GDPR; ICO AI & Biometrics Strategy', dates:'Ongoing; ICO ADM code 2025-26', obligations: UK_OBLIGATIONS.length },
+    'CAN': { name:'Canada', tier:1, trigger:'Canadian incorporation; Canadian users; PIPEDA; Quebec Law 25 AI provisions', dates:'In force (Law 25 since Sept 2024); AIDA dead Jan 2025', obligations: CA_OBLIGATIONS.length },
+    'IDN': { name:'Indonesia', tier:1, trigger:'Indonesian incorporation; UU PDP in force Oct 2024; biometric = specific personal data', dates:'In force 17 Oct 2024; AI Perpres pending', obligations: ID_OBLIGATIONS.length },
+    'THA': { name:'Thailand', tier:1, trigger:'Thai incorporation; PDPA biometric enforcement active; PDPC Eagle Eye', dates:'In force; enforcement escalating 2025-26', obligations: TH_OBLIGATIONS.length },
+    'FJI': { name:'Fiji', tier:3, trigger:'Fijian incorporation; Privacy Act 2021; no AI law; AI framework 2027', dates:'AI framework 2027', obligations: FJ_OBLIGATIONS.length },
+  };
+  tier1EU.forEach(c => { jurInfo[c] = { name:'European Union (AI Act + GDPR)', tier:1, trigger:'EU users; AI output consumed in EU; biometric + GPAI use cases; financial services', dates:'Prohibited practices: Feb 2025; GPAI: Aug 2025; High-risk: Aug 2026', obligations: EU_OBLIGATIONS.length }; });
+
+  Plotly.newPlot('map-container', mapData, layout, {responsive:true, displayModeBar:false});
+
+  document.getElementById('map-container').on('plotly_click', function(data) {
+    if(data.points && data.points.length) {
+      const loc = data.points[0].location;
+      const info = jurInfo[loc];
+      if(info) {
+        const tierColors = {1:'#991B1B',2:'#92400E',3:'#1E40AF',4:'#5B21B6'};
+        const tierBg = {1:'#FEE2E2',2:'#FEF3C7',3:'#DBEAFE',4:'#EDE9FE'};
+        document.getElementById('map-sidebar').innerHTML = `
+          <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">${info.name}</div>
+          <span class="pill" style="background:${tierBg[info.tier]}; color:${tierColors[info.tier]}; border:1px solid; margin-bottom:10px; display:inline-block;">Tier ${info.tier}</span>
+          <div style="font-size:0.82rem; color:#374151; margin-bottom:6px;"><strong>Trigger:</strong> ${info.trigger}</div>
+          <div style="font-size:0.82rem; color:#374151; margin-bottom:6px;"><strong>Key dates:</strong> ${info.dates}</div>
+          <div style="font-size:0.82rem; color:#374151;"><strong>Obligations loaded:</strong> ${info.obligations}</div>
+        `;
+      }
+    }
+  });
+}
+
+// ─────────── TABS ───────────
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name === 'map') { setTimeout(initMap, 100); }
+}
+
+// ─────────── INIT ───────────
+window.addEventListener('DOMContentLoaded', function() {
+  renderObligations('eu-obligations', EU_OBLIGATIONS);
+  renderObligations('uk-obligations', UK_OBLIGATIONS);
+  renderObligations('ca-obligations', CA_OBLIGATIONS);
+  renderObligations('id-obligations', ID_OBLIGATIONS);
+  renderObligations('th-obligations', TH_OBLIGATIONS);
+  renderObligations('fj-obligations', FJ_OBLIGATIONS);
+  renderSources();
+  renderUnknowns();
+});
+</script>
+</body>
+</html>
